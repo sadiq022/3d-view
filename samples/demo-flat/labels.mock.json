@@ -1,0 +1,321 @@
+{
+  "_comment": "Ground-truth style labels for the mock provider. Keys are original filenames.",
+  "photos": {
+    "hallway_a.jpg": {
+      "room_type": "hallway",
+      "features": [
+        "shoe rack",
+        "coat hooks",
+        "ceiling light"
+      ],
+      "visible_exits": [
+        {
+          "kind": "opening",
+          "side": "front",
+          "leads_to_guess": "living_room",
+          "confidence": 0.7
+        },
+        {
+          "kind": "door",
+          "side": "left",
+          "leads_to_guess": "bedroom",
+          "confidence": 0.5
+        }
+      ],
+      "visible_through": [],
+      "distinguishing": "white walls, grey tiled floor, shoe rack",
+      "is_exterior_or_other": false,
+      "confidence": 0.9,
+      "floor": 0,
+      "true_room": "Hallway"
+    },
+    "hallway_b.jpg": {
+      "room_type": "hallway",
+      "features": [
+        "shoe rack",
+        "coat hooks",
+        "ceiling light"
+      ],
+      "visible_exits": [
+        {
+          "kind": "door",
+          "side": "right",
+          "leads_to_guess": "bathroom",
+          "confidence": 0.6
+        },
+        {
+          "kind": "door",
+          "side": "left",
+          "leads_to_guess": "bedroom",
+          "confidence": 0.5
+        }
+      ],
+      "visible_through": [],
+      "distinguishing": "white walls, grey tiled floor, shoe rack",
+      "is_exterior_or_other": false,
+      "confidence": 0.9,
+      "floor": 0,
+      "true_room": "Hallway"
+    },
+    "living_room_a.jpg": {
+      "room_type": "living_room",
+      "features": [
+        "grey sofa",
+        "tv unit",
+        "large window",
+        "rug"
+      ],
+      "visible_exits": [
+        {
+          "kind": "opening",
+          "side": "back",
+          "leads_to_guess": "hallway",
+          "confidence": 0.7
+        },
+        {
+          "kind": "window",
+          "side": "front",
+          "leads_to_guess": "unknown",
+          "confidence": 0.9
+        }
+      ],
+      "visible_through": [],
+      "distinguishing": "beige walls, grey sofa, wooden floor",
+      "is_exterior_or_other": false,
+      "confidence": 0.9,
+      "floor": 0,
+      "true_room": "Living room"
+    },
+    "living_room_b.jpg": {
+      "room_type": "living_room",
+      "features": [
+        "grey sofa",
+        "tv unit",
+        "large window",
+        "rug"
+      ],
+      "visible_exits": [
+        {
+          "kind": "opening",
+          "side": "right",
+          "leads_to_guess": "kitchen",
+          "confidence": 0.8
+        }
+      ],
+      "visible_through": [],
+      "distinguishing": "beige walls, grey sofa, wooden floor",
+      "is_exterior_or_other": false,
+      "confidence": 0.9,
+      "floor": 0,
+      "true_room": "Living room"
+    },
+    "living_room_c.jpg": {
+      "room_type": "living_room",
+      "features": [
+        "grey sofa",
+        "tv unit",
+        "large window",
+        "rug"
+      ],
+      "visible_exits": [
+        {
+          "kind": "door",
+          "side": "front",
+          "leads_to_guess": "balcony",
+          "confidence": 0.4
+        }
+      ],
+      "visible_through": [],
+      "distinguishing": "beige walls, grey sofa, wooden floor",
+      "is_exterior_or_other": false,
+      "confidence": 0.9,
+      "floor": 0,
+      "true_room": "Living room"
+    },
+    "kitchen_a.jpg": {
+      "room_type": "kitchen",
+      "features": [
+        "white cabinets",
+        "hob",
+        "fridge",
+        "black countertop"
+      ],
+      "visible_exits": [
+        {
+          "kind": "opening",
+          "side": "left",
+          "leads_to_guess": "living_room",
+          "confidence": 0.8
+        }
+      ],
+      "visible_through": [],
+      "distinguishing": "white cabinets, black countertop",
+      "is_exterior_or_other": false,
+      "confidence": 0.9,
+      "floor": 0,
+      "true_room": "Kitchen"
+    },
+    "kitchen_b.jpg": {
+      "room_type": "kitchen",
+      "features": [
+        "white cabinets",
+        "hob",
+        "fridge",
+        "black countertop"
+      ],
+      "visible_exits": [
+        {
+          "kind": "window",
+          "side": "front",
+          "leads_to_guess": "unknown",
+          "confidence": 0.8
+        }
+      ],
+      "visible_through": [],
+      "distinguishing": "white cabinets, black countertop",
+      "is_exterior_or_other": false,
+      "confidence": 0.9,
+      "floor": 0,
+      "true_room": "Kitchen"
+    },
+    "bedroom_1_a.jpg": {
+      "room_type": "bedroom",
+      "features": [
+        "double bed",
+        "wardrobe",
+        "window"
+      ],
+      "visible_exits": [
+        {
+          "kind": "door",
+          "side": "left",
+          "leads_to_guess": "hallway",
+          "confidence": 0.6
+        },
+        {
+          "kind": "window",
+          "side": "front",
+          "leads_to_guess": "unknown",
+          "confidence": 0.9
+        }
+      ],
+      "visible_through": [],
+      "distinguishing": "blue accent wall, double bed, striped curtains",
+      "is_exterior_or_other": false,
+      "confidence": 0.9,
+      "floor": 0,
+      "true_room": "Bedroom 1"
+    },
+    "bedroom_1_b.jpg": {
+      "room_type": "bedroom",
+      "features": [
+        "double bed",
+        "wardrobe",
+        "window"
+      ],
+      "visible_exits": [],
+      "visible_through": [],
+      "distinguishing": "blue accent wall, double bed, striped curtains",
+      "is_exterior_or_other": false,
+      "confidence": 0.9,
+      "floor": 0,
+      "true_room": "Bedroom 1"
+    },
+    "bedroom_2_a.jpg": {
+      "room_type": "bedroom",
+      "features": [
+        "single bed",
+        "study desk",
+        "plant"
+      ],
+      "visible_exits": [
+        {
+          "kind": "door",
+          "side": "front",
+          "leads_to_guess": "hallway",
+          "confidence": 0.6
+        }
+      ],
+      "visible_through": [],
+      "distinguishing": "white walls, single bed, study desk, plant",
+      "is_exterior_or_other": false,
+      "confidence": 0.9,
+      "floor": 0,
+      "true_room": "Bedroom 2"
+    },
+    "bedroom_2_b.jpg": {
+      "room_type": "bedroom",
+      "features": [
+        "single bed",
+        "study desk",
+        "plant"
+      ],
+      "visible_exits": [],
+      "visible_through": [],
+      "distinguishing": "white walls, single bed, study desk, plant",
+      "is_exterior_or_other": false,
+      "confidence": 0.9,
+      "floor": 0,
+      "true_room": "Bedroom 2"
+    },
+    "bathroom_a.jpg": {
+      "room_type": "bathroom",
+      "features": [
+        "shower cabin",
+        "washbasin",
+        "round mirror"
+      ],
+      "visible_exits": [
+        {
+          "kind": "door",
+          "side": "back",
+          "leads_to_guess": "hallway",
+          "confidence": 0.6
+        }
+      ],
+      "visible_through": [],
+      "distinguishing": "green tiles, shower cabin, round mirror",
+      "is_exterior_or_other": false,
+      "confidence": 0.9,
+      "floor": 0,
+      "true_room": "Bathroom"
+    },
+    "bathroom_b.jpg": {
+      "room_type": "bathroom",
+      "features": [
+        "shower cabin",
+        "washbasin",
+        "round mirror"
+      ],
+      "visible_exits": [],
+      "visible_through": [],
+      "distinguishing": "green tiles, shower cabin, round mirror",
+      "is_exterior_or_other": false,
+      "confidence": 0.9,
+      "floor": 0,
+      "true_room": "Bathroom"
+    },
+    "balcony_a.jpg": {
+      "room_type": "balcony",
+      "features": [
+        "potted plants",
+        "railing",
+        "chair"
+      ],
+      "visible_exits": [
+        {
+          "kind": "door",
+          "side": "back",
+          "leads_to_guess": "living_room",
+          "confidence": 0.4
+        }
+      ],
+      "visible_through": [],
+      "distinguishing": "potted plants, metal railing, city view",
+      "is_exterior_or_other": false,
+      "confidence": 0.9,
+      "floor": 0,
+      "true_room": "Balcony"
+    }
+  }
+}

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flat tour (estimated layout)</title>
+  <link rel="stylesheet" href="./style.css">
+  <!-- Bare specifiers keep the modules relocatable: `export` swaps these paths for inlined copies. -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/three.module.js",
+      "three/addons/": "./vendor/three/addons/",
+      "flattour/": "./"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header id="banner" role="status">
+    <strong>Estimated layout. Edit to correct.</strong>
+    <span class="banner-detail">Room sizes are defaults, not measurements. Connections are guesses.</span>
+  </header>
+
+  <main id="app">
+    <div id="viewport" aria-label="3D view of the estimated layout"></div>
+
+    <nav id="toolbar" aria-label="View controls">
+      <div class="seg" role="group" aria-label="Camera">
+        <button type="button" data-view="top" aria-pressed="true">Top</button>
+        <button type="button" data-view="orbit" aria-pressed="false">3D</button>
+        <button type="button" data-view="walk" aria-pressed="false" title="Walk through the flat at eye height">Walk</button>
+      </div>
+      <label id="floor-picker" hidden>Floor
+        <select id="floor-select"></select>
+      </label>
+      <label class="check"><input type="checkbox" id="toggle-connections" checked> Connections</label>
+      <label class="check"><input type="checkbox" id="toggle-cutaway" checked> Low walls</label>
+      <button type="button" id="btn-fit" title="Fit the plan to the window">Fit</button>
+      <button type="button" id="btn-other-photos" hidden></button>
+      <button type="button" id="btn-tour" class="primary">Photo tour</button>
+      <button type="button" id="btn-edit" aria-pressed="false">Edit</button>
+      <div id="edit-tools" hidden role="group" aria-label="Editing">
+        <button type="button" id="btn-undo" title="Undo (Ctrl+Z)" disabled>Undo</button>
+        <button type="button" id="btn-redo" title="Redo (Ctrl+Y)" disabled>Redo</button>
+        <select id="add-room" aria-label="Add a room"></select>
+        <button type="button" id="btn-save" title="Write layout.json in the project folder">Save</button>
+        <button type="button" id="btn-download" title="Download layout.json">Download</button>
+        <label class="file-btn" title="Open a layout.json file">Load<input type="file" id="file-load" accept=".json,application/json"></label>
+      </div>
+      <span id="edit-status" role="status" aria-live="polite"></span>
+    </nav>
+
+    <details id="legend">
+      <summary>Legend</summary>
+      <div id="legend-body"></div>
+    </details>
+
+    <aside id="panel" hidden aria-live="polite">
+      <button type="button" class="close" id="panel-close" aria-label="Close panel">×</button>
+      <div id="panel-body"></div>
+    </aside>
+
+    <div id="message" hidden></div>
+
+    <div id="walk-hud" hidden>
+      <div class="walk-card">
+        <div class="walk-where"><span>You are in</span><strong id="walk-room">…</strong><span id="walk-floor"></span></div>
+        <div class="walk-actions">
+          <button type="button" id="walk-photos">Photos of this room</button>
+          <button type="button" id="walk-tour">Photo tour from here</button>
+          <span id="walk-stairs"></span>
+          <button type="button" id="walk-restart">Back to start</button>
+          <button type="button" id="walk-exit">Exit walk</button>
+        </div>
+        <p class="walk-help">Drag to look around · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys to walk (<kbd>Shift</kbd> = faster) · click the floor to walk there · click a photo on a wall to open it</p>
+      </div>
+      <div id="walk-map" aria-label="Floor plan with your position"></div>
+      <div id="walk-pad" aria-label="Walk buttons">
+        <button type="button" data-hold="turnLeft" aria-label="Turn left">⟲</button>
+        <button type="button" data-hold="forward" aria-label="Walk forward">▲</button>
+        <button type="button" data-hold="turnRight" aria-label="Turn right">⟳</button>
+        <button type="button" data-hold="strafeLeft" aria-label="Step left">◀</button>
+        <button type="button" data-hold="back" aria-label="Walk back">▼</button>
+        <button type="button" data-hold="strafeRight" aria-label="Step right">▶</button>
+      </div>
+    </div>
+  </main>
+
+  <section id="tour" hidden aria-label="Photo tour">
+    <div id="tour-stage">
+      <img id="tour-img" alt="">
+      <div id="tour-empty" hidden></div>
+      <div id="tour-hotspots"></div>
+      <button type="button" class="nav tour-nav prev" id="tour-prev" aria-label="Look at the previous photo of this room">‹</button>
+      <button type="button" class="nav tour-nav next" id="tour-next" aria-label="Look at the next photo of this room">›</button>
+    </div>
+    <header class="tour-top">
+      <button type="button" id="tour-back" title="Back (B)">‹ Back</button>
+      <div class="tour-where"><strong id="tour-room"></strong><span id="tour-count"></span></div>
+      <button type="button" id="tour-plan" title="Back to the floor plan">Floor plan</button>
+      <button type="button" class="close" id="tour-close" aria-label="Close the tour">×</button>
+    </header>
+    <div class="tour-bottom">
+      <p id="tour-caption"></p>
+      <div id="tour-ways"></div>
+      <p class="tour-note">Arrows are estimated from the photos. Orange ones are uncertain.</p>
+    </div>
+    <div id="tour-map"></div>
+  </section>
+
+  <div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo">
+    <button type="button" class="close" id="lightbox-close" aria-label="Close photo">×</button>
+    <button type="button" class="nav prev" id="lightbox-prev" aria-label="Previous photo">‹</button>
+    <figure>
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button type="button" class="nav next" id="lightbox-next" aria-label="Next photo">›</button>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

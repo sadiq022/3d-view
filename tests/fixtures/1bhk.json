@@ -1,0 +1,70 @@
+{
+  "_comment": "1BHK without a hallway: the living room is the hub.",
+  "rooms": [
+    {
+      "id": "r1",
+      "name": "Living room",
+      "room_type": "living_room",
+      "photo_ids": [],
+      "floor": 0
+    },
+    {
+      "id": "r2",
+      "name": "Kitchen",
+      "room_type": "kitchen",
+      "photo_ids": [],
+      "floor": 0
+    },
+    {
+      "id": "r3",
+      "name": "Bedroom",
+      "room_type": "bedroom",
+      "photo_ids": [],
+      "floor": 0
+    },
+    {
+      "id": "r4",
+      "name": "Bathroom",
+      "room_type": "bathroom",
+      "photo_ids": [],
+      "floor": 0
+    },
+    {
+      "id": "r5",
+      "name": "Balcony",
+      "room_type": "balcony",
+      "photo_ids": [],
+      "floor": 0
+    }
+  ],
+  "connections": [
+    {
+      "a": "r1",
+      "b": "r2",
+      "kind": "opening",
+      "confidence": 0.8,
+      "evidence": "fixture"
+    },
+    {
+      "a": "r1",
+      "b": "r3",
+      "kind": "door",
+      "confidence": 0.7,
+      "evidence": "fixture"
+    },
+    {
+      "a": "r3",
+      "b": "r4",
+      "kind": "door",
+      "confidence": 0.6,
+      "evidence": "fixture"
+    },
+    {
+      "a": "r1",
+      "b": "r5",
+      "kind": "door",
+      "confidence": 0.4,
+      "evidence": "fixture"
+    }
+  ]
+}

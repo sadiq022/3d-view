@@ -1,0 +1,1 @@
+three.js 0.188.0 (MIT), copied from the npm package 'three'. Files: build/three.module.js, build/three.core.js, examples/jsm/controls/OrbitControls.js, examples/jsm/renderers/CSS2DRenderer.js

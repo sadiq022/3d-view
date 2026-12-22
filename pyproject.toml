@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flattour"
+version = "0.1.0"
+description = "Photos of a flat -> estimated, editable 3D home tour in the browser"
+readme = "README.md"
+# The spec asks for >= 3.11; this machine has 3.10 and the user chose to keep it (see DECISIONS.md).
+requires-python = ">=3.10"
+dependencies = [
+  "pydantic>=2.5",
+  "PyYAML>=6",
+  "python-dotenv>=1.0",
+  "Pillow>=10.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[tool.setuptools]
+packages = ["flattour", "flattour.providers"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

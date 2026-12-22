@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "description": "Marks the viewer's .js files as ES modules so Node can run tests/js/model_tests.mjs. Not needed by browsers.",
+  "type": "module"
+}

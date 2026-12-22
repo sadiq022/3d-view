@@ -1,0 +1,17 @@
+# secrets
+.env
+
+# generated / private data
+projects/
+eval/results/
+*.Zone.Identifier
+*:Zone.Identifier
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+build/
+dist/

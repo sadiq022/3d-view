@@ -1,0 +1,50 @@
+# Flat Tour configuration. No secrets here: API keys live in .env.
+provider: mock            # mock | openai | openrouter | groq | gemini | mistral | local
+
+# Model IDs change often: treat them as starting points.
+models:
+  openai: "gpt-6-astra"
+  openrouter: "nvidia/nemotron-3.5-super-vl:free"
+  groq: "qwen/qwen3.8-27b"                         # verified available with vision on 2026-12-22
+  gemini: "gemini-3.5-flash"                       # check AI Studio for which model has free access
+  mistral: "mistral-small-latest"
+  local: "models/Qwen3.8-27B-UD-Q4_K_XL.gguf"      # llama.cpp server, vision enabled
+
+local:
+  base_url: "http://localhost:8000/v1"             # llama.cpp; Ollama is :11434, LM Studio :1234
+
+image:
+  max_long_side_px: 1024
+  jpeg_quality: 85
+
+retries: 3
+
+grouping:
+  # Jaccard token overlap of the "distinguishing" text needed to put two photos in the same room.
+  similarity_threshold: 0.4
+  # Flats rarely have two of these, so all photos of these types are merged into one room.
+  single_instance_types: [living_room, kitchen, hallway, entrance, dining_room]
+
+layout:
+  room_height: 2.6
+  door_width: 0.9
+  min_shared_wall: 1.0     # connected rooms must share at least this much wall
+  grid: 0.25
+  # width x depth in metres (defaults, NOT measurements)
+  room_sizes:
+    living_room: [5.0, 4.0]
+    bedroom: [3.5, 3.5]
+    kitchen: [3.0, 3.0]
+    bathroom: [2.0, 2.0]
+    toilet: [1.2, 1.5]
+    balcony: [3.0, 1.5]
+    hallway: [1.5, 4.0]
+    dining_room: [3.5, 3.5]
+    study: [3.0, 3.0]
+    storage: [1.5, 1.5]
+    entrance: [1.5, 1.5]
+    exterior: [2.0, 2.0]
+    other: [2.0, 2.0]
+
+export:
+  max_long_side_px: 800

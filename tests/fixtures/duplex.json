@@ -1,0 +1,140 @@
+{
+  "_comment": "Duplex: living level (floor 0) and bedroom level (floor 1) joined by stairs.",
+  "rooms": [
+    {
+      "id": "r1",
+      "name": "Hallway",
+      "room_type": "hallway",
+      "photo_ids": [],
+      "floor": 0
+    },
+    {
+      "id": "r2",
+      "name": "Living room",
+      "room_type": "living_room",
+      "photo_ids": [],
+      "floor": 0
+    },
+    {
+      "id": "r3",
+      "name": "Kitchen",
+      "room_type": "kitchen",
+      "photo_ids": [],
+      "floor": 0
+    },
+    {
+      "id": "r4",
+      "name": "Toilet",
+      "room_type": "toilet",
+      "photo_ids": [],
+      "floor": 0
+    },
+    {
+      "id": "r5",
+      "name": "Dining room",
+      "room_type": "dining_room",
+      "photo_ids": [],
+      "floor": 0
+    },
+    {
+      "id": "r6",
+      "name": "Landing",
+      "room_type": "hallway",
+      "photo_ids": [],
+      "floor": 1
+    },
+    {
+      "id": "r7",
+      "name": "Bedroom 1",
+      "room_type": "bedroom",
+      "photo_ids": [],
+      "floor": 1
+    },
+    {
+      "id": "r8",
+      "name": "Bedroom 2",
+      "room_type": "bedroom",
+      "photo_ids": [],
+      "floor": 1
+    },
+    {
+      "id": "r9",
+      "name": "Bathroom",
+      "room_type": "bathroom",
+      "photo_ids": [],
+      "floor": 1
+    },
+    {
+      "id": "r10",
+      "name": "Balcony",
+      "room_type": "balcony",
+      "photo_ids": [],
+      "floor": 1
+    }
+  ],
+  "connections": [
+    {
+      "a": "r1",
+      "b": "r2",
+      "kind": "opening",
+      "confidence": 0.7,
+      "evidence": "fixture"
+    },
+    {
+      "a": "r2",
+      "b": "r3",
+      "kind": "door",
+      "confidence": 0.7,
+      "evidence": "fixture"
+    },
+    {
+      "a": "r2",
+      "b": "r5",
+      "kind": "opening",
+      "confidence": 0.6,
+      "evidence": "fixture"
+    },
+    {
+      "a": "r1",
+      "b": "r4",
+      "kind": "door",
+      "confidence": 0.6,
+      "evidence": "fixture"
+    },
+    {
+      "a": "r1",
+      "b": "r6",
+      "kind": "stairs",
+      "confidence": 0.6,
+      "evidence": "fixture"
+    },
+    {
+      "a": "r6",
+      "b": "r7",
+      "kind": "door",
+      "confidence": 0.6,
+      "evidence": "fixture"
+    },
+    {
+      "a": "r6",
+      "b": "r8",
+      "kind": "door",
+      "confidence": 0.6,
+      "evidence": "fixture"
+    },
+    {
+      "a": "r6",
+      "b": "r9",
+      "kind": "door",
+      "confidence": 0.6,
+      "evidence": "fixture"
+    },
+    {
+      "a": "r7",
+      "b": "r10",
+      "kind": "door",
+      "confidence": 0.4,
+      "evidence": "fixture"
+    }
+  ]
+}
